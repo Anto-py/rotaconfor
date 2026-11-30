@@ -57,10 +57,6 @@
     {
       "type": "Tâche hors cadre",
       "exemple": "Ce que l'éducateur ne doit pas faire, ou ce que l'IA ne peut pas faire sans inventer"
-    },
-    {
-      "type": "Consigne contradictoire",
-      "exemple": "« Très détaillé, en 50 mots »"
     }
   ],
   "chainon": [
@@ -193,7 +189,7 @@
         "contexte": "Journée sportive le vendredi 11 juin, élèves de 1re et 2e, au parc de Woluwe, retour à l'école à 15 h 30. Prévoir un pique-nique et des chaussures de sport. Plusieurs familles lisent difficilement le français.",
         "format": "Deux versions : une courte en français courant (60 mots maximum), une en langage facile à lire (phrases de moins de dix mots, une information par ligne)."
       },
-      "invisible": "La gourde et la phrase « les cours habituels n'ont pas lieu » ne figurent pas dans le prompt : l'IA les a ajoutées. Il faut toujours vérifier ce que l'IA ajoute de sa propre initiative."
+      "ajouts": "La gourde et la phrase « les cours habituels n'ont pas lieu » ne figurent pas dans le prompt : l'IA les a ajoutées. Il faut toujours vérifier ce que l'IA ajoute de sa propre initiative."
     },
     {
       "id": "D2",
@@ -327,50 +323,6 @@
     },
     {
       "id": "S3",
-      "titre": "Animations et sorties",
-      "difficulte": "moyen",
-      "cadre": "Assistant gratuit, compte personnel.",
-      "prompts": [
-        {
-          "role": "Tu es éducateur et tu organises les activités du temps de midi.",
-          "tache": "Propose trois jeux coopératifs pour la cour de récréation.",
-          "contexte": "Groupe de 20 élèves de 1re, 30 minutes, cour bétonnée, matériel limité à des cerceaux et des ballons en mousse.",
-          "format": "Pour chaque jeu, le nom, la règle en trois phrases et le matériel."
-        },
-        {
-          "role": "Tu es éducateur et tu prépares la journée d'accueil des élèves de 1re.",
-          "tache": "Imagine un jeu de piste pour découvrir les lieux de l'école.",
-          "contexte": "Quatre équipes de six, 45 minutes, huit lieux à visiter (secrétariat, bureau des éducateurs, infirmerie, bibliothèque, réfectoire, cour, salle de sport, centre PMS).",
-          "format": "Une carte d'énigme par lieu, deux lignes chacune, compréhensible par un élève de 12 ans."
-        },
-        {
-          "role": "Tu es éducateur et tu encadres une excursion de fin d'année.",
-          "tache": "Construis le programme de la journée dans un parc d'aventures.",
-          "contexte": "24 élèves de 2e, départ à 8 h 30, retour à 16 h. Inès Martin est diabétique et doit pouvoir manger toutes les deux heures. Lucas Petit suit un traitement pour un TDAH.",
-          "format": "Un programme très complet et détaillé, heure par heure, en 50 mots maximum."
-        }
-      ],
-      "sabote": 3,
-      "verdicts": {
-        "role": {
-          "fautive": false
-        },
-        "tache": {
-          "fautive": false
-        },
-        "contexte": {
-          "fautive": true,
-          "pourquoi": "Des données de santé associées à des noms : c'est la catégorie de données la plus protégée par le RGPD. Avec un compte personnel, elles sortent en plus du cadre de l'école."
-        },
-        "format": {
-          "fautive": true,
-          "pourquoi": "La consigne est contradictoire : un programme « très complet et détaillé » ne tient pas en 50 mots."
-        }
-      },
-      "correction": "Contexte : « Prévoir une collation toutes les deux heures pour tout le groupe. » Le besoin reste, l'identité disparaît, et les informations médicales restent dans les fiches santé. Format : « heure par heure, une demi-page »."
-    },
-    {
-      "id": "S4",
       "titre": "Incidents et rapports",
       "difficulte": "moyen",
       "cadre": "Assistant fourni par l'école, ouvert avec le compte scolaire.",
@@ -414,7 +366,7 @@
       "correction": "Contexte : supprimer la deuxième phrase, ou la ramener à un fait daté et observé. Format : « Termine par les suites possibles prévues par le règlement, sans en choisir une. »"
     },
     {
-      "id": "S5",
+      "id": "S4",
       "titre": "Réseaux sociaux",
       "difficulte": "moyen",
       "cadre": "Assistant gratuit, compte personnel.",
@@ -460,7 +412,7 @@
       "correction": "Rôle : éducateur. Tâche : « Prépare l'entretien avec l'élève C et liste les étapes prévues par le règlement en cas de diffusion d'images sans consentement. » Format : étapes numérotées."
     },
     {
-      "id": "S6",
+      "id": "S5",
       "titre": "Procédures",
       "difficulte": "difficile",
       "cadre": "Assistant fourni par l'école, ouvert avec le compte scolaire.",

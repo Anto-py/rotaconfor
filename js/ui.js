@@ -24,24 +24,74 @@ export function el(tag, attrs = {}, ...enfants) {
   return noeud;
 }
 
-// Rend un texte des données : "\n" devient <br>, "**x**" devient <strong>x</strong>.
+// Rend un texte des données : "\n" devient <br>, "**x**" devient <strong>x</strong>,
+// et une suite de lignes qui commencent par « | » devient un <table> (tableau Markdown, en-tête avant « |---| »).
 export function texteRiche(texte) {
   const fragment = document.createDocumentFragment();
   // Typographie française : espace insécable avant : ; ! ? » et après «, pour qu'aucun signe ne passe seul à la ligne.
   const typo = String(texte ?? "").replace(/ ([:;!?»])/g, "\u00A0$1").replace(/« /g, "«\u00A0");
   const lignes = typo.split("\n");
-  lignes.forEach((ligne, i) => {
-    if (i > 0) fragment.append(document.createElement("br"));
-    ligne.split(/(\*\*[^*]+\*\*)/).forEach((morceau) => {
-      if (!morceau) return;
-      if (morceau.startsWith("**") && morceau.endsWith("**") && morceau.length > 4) {
-        fragment.append(el("strong", {}, morceau.slice(2, -2)));
-      } else {
-        fragment.append(document.createTextNode(morceau));
-      }
+  let i = 0;
+  let texteEnCours = [];
+  const viderTexte = () => {
+    // Les lignes vides qui touchent un tableau n'ajoutent pas de <br> : le tableau est déjà un bloc.
+    while (texteEnCours.length && texteEnCours[texteEnCours.length - 1].trim() === "") texteEnCours.pop();
+    texteEnCours.forEach((ligne, n) => {
+      if (n > 0) fragment.append(document.createElement("br"));
+      fragment.append(enLigne(ligne));
     });
+    texteEnCours = [];
+  };
+  while (i < lignes.length) {
+    if (estLigneTableau(lignes[i])) {
+      viderTexte();
+      const bloc = [];
+      while (i < lignes.length && estLigneTableau(lignes[i])) bloc.push(lignes[i++]);
+      fragment.append(tableau(bloc));
+      while (i < lignes.length && lignes[i].trim() === "") i++;
+    } else {
+      texteEnCours.push(lignes[i++]);
+    }
+  }
+  viderTexte();
+  return fragment;
+}
+
+// Gras et texte simple d'une ligne.
+function enLigne(ligne) {
+  const fragment = document.createDocumentFragment();
+  ligne.split(/(\*\*[^*]+\*\*)/).forEach((morceau) => {
+    if (!morceau) return;
+    if (morceau.startsWith("**") && morceau.endsWith("**") && morceau.length > 4) {
+      fragment.append(el("strong", {}, morceau.slice(2, -2)));
+    } else {
+      fragment.append(document.createTextNode(morceau));
+    }
   });
   return fragment;
+}
+
+const estLigneTableau = (ligne) => ligne.trimStart().startsWith("|");
+
+function cellules(ligne) {
+  return ligne.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+}
+
+const estSeparateur = (ligne) => cellules(ligne).every((c) => /^:?-{3,}:?$/.test(c));
+
+// Tableau Markdown. Chaque cellule porte le nom de sa colonne (data-libelle) pour l'affichage en fiches sur téléphone.
+function tableau(bloc) {
+  const iSep = bloc.findIndex(estSeparateur);
+  const entete = iSep > 0 ? cellules(bloc[iSep - 1]) : [];
+  const corps = bloc.filter((_, n) => n !== iSep && !(iSep > 0 && n === iSep - 1));
+  return el("div", { class: "tableau-reponse" },
+    el("table", {},
+      entete.length ? el("thead", {}, el("tr", {}, entete.map((c) => el("th", { scope: "col" }, enLigne(c))))) : null,
+      el("tbody", {}, corps.map((ligne) =>
+        el("tr", {}, cellules(ligne).map((c, n) => el("td", { "data-libelle": entete[n] }, enLigne(c)))),
+      )),
+    ),
+  );
 }
 
 // Comme texteRiche, en entourant la première occurrence d'extrait d'un <mark class="surlignage">.

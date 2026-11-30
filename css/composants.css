@@ -543,6 +543,105 @@
   padding: var(--space-lg);
 }
 .panneau[hidden] { display: none; }
+.panneau {
+  height: 100dvh;
+  border-left: 3px solid var(--retro-teal);
+  animation: panneau-entree 0.25s ease-out both;
+}
+@keyframes panneau-entree {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* ========== MÉMO ========== */
+/* Bouton dans le coin bas droit, à portée du pouce ; il reste dans l'en-tête du DOM pour l'ordre de tabulation. */
+#bouton-memo {
+  position: fixed;
+  right: var(--space-md);
+  bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+  z-index: 15;
+  /* Jeu de couleurs complet : sorti de l'en-tête sombre, il ne doit rien hériter de .entete .retro-btn--secondaire. */
+  background: var(--retro-ink);
+  color: var(--retro-paper);
+  /* Bordure papier : invisible sur le fond papier, elle détoure le bouton quand il passe sur le footer sombre. */
+  border-color: var(--retro-paper);
+  box-shadow: 4px 4px 0 var(--retro-teal);
+}
+#bouton-memo:hover { background: var(--retro-jaune); color: var(--retro-ink); }
+#bouton-memo:focus-visible { outline-color: var(--retro-jaune); }
+/* ========== FOOTER (charte retrofuturisme.md, bloc canonique) ========== */
+/* Le texte remonte de 2rem (1rem de vide en haut, 1rem sous l'ornement), rendus en bas : même hauteur totale. */
+.retro-footer {
+  background: var(--retro-ink);
+  border-top: 3px solid var(--retro-teal);
+  padding: 2rem 2.5rem 5rem;
+  margin-top: var(--space-xl);
+  color: var(--retro-paper);
+  text-align: center;
+}
+.retro-footer-ornament { color: var(--retro-teal); font-size: 1.5rem; margin-bottom: 1rem; }
+.retro-footer-credit {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+.retro-footer-licence {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  color: rgba(242, 239, 230, 0.6);
+}
+.retro-footer-link {
+  color: var(--retro-jaune);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.retro-footer-link:hover { color: var(--retro-jaune); border-bottom-color: var(--retro-jaune); }
+.retro-footer-link:focus-visible { outline-color: var(--retro-jaune); }
+@media (max-width: 599px) {
+  .retro-footer { padding: 1rem var(--space-md) 4rem; }
+}
+/* Le bas de page ne doit pas finir caché sous le bouton flottant du mémo (même montée de 2rem du texte). */
+body:has(#bouton-memo:not([hidden])) .retro-footer { padding-bottom: calc(4rem + 72px); }
+
+.memo__entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.memo__entete h2:focus { outline: none; }
+.memo__fermer {
+  inline-size: 44px;
+  block-size: 44px;
+  border: 2px solid var(--retro-ink);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--retro-ink);
+  font-size: var(--text-lg);
+  cursor: pointer;
+}
+.memo__fermer:hover { background: var(--retro-jaune); }
+.memo__section + .memo__section { margin-top: var(--space-xl); }
+.memo__section h3 { margin-bottom: var(--space-md); }
+.memo__briques { display: grid; gap: var(--space-sm); }
+.memo__fautes { margin: 0; }
+.memo__fautes dt {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: var(--space-md);
+}
+.memo__fautes dt:first-child { margin-top: 0; }
+.memo__fautes dd {
+  margin: var(--space-xs) 0 0;
+  padding-left: var(--space-sm);
+  border-left: 2px solid var(--retro-state-disabled);
+  font-size: var(--text-sm);
+}
 
 /* ========== BANDEAU DE CONFIRMATION ========== */
 .bandeau-confirmation {

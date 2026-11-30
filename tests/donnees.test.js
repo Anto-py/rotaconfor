@@ -35,6 +35,15 @@ test("un extrait de C2 absent de reponse_b : message nomme C2", () => {
   assert.ok(erreurs.some((m) => m.includes("C2") && m.includes("absent de reponse_b")));
 });
 
+test("un extrait de C2 pris dans un tableau : message nomme C2", () => {
+  const copie = structuredClone(reel);
+  const c = copie.chainon.find((e) => e.id === "C2");
+  c.reponse_b += "\n| Temps | Activité |\n|---|---|\n| 0 à 15 min | Baromètre |";
+  c.extraits[0].texte = "| 0 à 15 min | Baromètre |";
+  const erreurs = valider(copie);
+  assert.ok(erreurs.some((m) => m.includes("C2") && m.includes("pris dans un tableau")));
+});
+
 test("S3 sans brique fautive : message nomme S3", () => {
   const copie = structuredClone(reel);
   const s = copie.saboteur.find((e) => e.id === "S3");
@@ -46,4 +55,15 @@ test("S3 sans brique fautive : message nomme S3", () => {
 test("charger lève une erreur sur un 404", async () => {
   const fetchFactice = async () => ({ ok: false, status: 404 });
   await assert.rejects(() => charger("inconnu", fetchFactice));
+});
+
+test("D1 avec invisible et ajouts, ou sans aucun des deux : message nomme D1", () => {
+  const deux = structuredClone(reel);
+  const d1 = deux.detective.find((e) => e.id === "D1");
+  d1.invisible = "x";
+  d1.ajouts = "y";
+  assert.ok(valider(deux).some((m) => m.includes("D1") && m.includes("2 trouvé")));
+  delete d1.invisible;
+  delete d1.ajouts;
+  assert.ok(valider(deux).some((m) => m.includes("D1") && m.includes("0 trouvé")));
 });

@@ -1,6 +1,7 @@
 import { BRIQUES } from "./jeux.js";
 
-export const MAX = { chainon: 2, detective: 5, saboteur: 5 };
+// Détective : un point par brique, sans bonus ; ses encadrés montrent une leçon sans la noter.
+export const MAX = { chainon: 2, detective: 4, saboteur: 5 };
 
 export function pointsChainon(exercice, { brique, extrait }) {
   let points = 0;
@@ -10,10 +11,8 @@ export function pointsChainon(exercice, { brique, extrait }) {
   return points;
 }
 
-export function pointsDetective({ cases, bonus }) {
-  let points = cases.filter((c) => c === true).length;
-  if (bonus) points += 1;
-  return points;
+export function pointsDetective({ cases }) {
+  return cases.filter((c) => c === true).length;
 }
 
 export function pointsSaboteur(exercice, { designe, cochees }) {
@@ -34,12 +33,14 @@ export function medaille(pourcentage) {
 }
 
 export function bilan(idJeu, exercices, reponses) {
-  const maxParExercice = MAX[idJeu];
   const lignes = [];
   let total = 0;
+  let max = 0;
   let restants = 0;
   let premierNonRepondu = null;
   for (const ex of exercices) {
+    const maxParExercice = MAX[idJeu];
+    max += maxParExercice;
     const reponse = reponses ? reponses[ex.id] : undefined;
     const repondu = reponse && typeof reponse === "object" && Object.prototype.hasOwnProperty.call(reponse, "points");
     if (repondu) {
@@ -51,7 +52,6 @@ export function bilan(idJeu, exercices, reponses) {
       if (premierNonRepondu === null) premierNonRepondu = ex.id;
     }
   }
-  const max = maxParExercice * exercices.length;
   const pourcentage = max === 0 ? 0 : Math.round((total * 100) / max);
   return {
     jeu: idJeu,

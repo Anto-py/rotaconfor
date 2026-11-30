@@ -1,11 +1,9 @@
 import { charger } from "./donnees.js";
 import { creerProgression } from "./progression.js";
 import { analyser } from "./routeur.js";
-import { JEUX } from "./jeux.js";
-import { el, message } from "./ui.js";
 import { afficherSquelette, afficherErreur } from "./ecrans/chargement.js";
+import { installer as installerMemo } from "./ecrans/memo.js";
 
-// Écrans disponibles. Un jeu absent de cette table passe par l'écran provisoire.
 const ECRANS_EXERCICE = {
   chainon: () => import("./ecrans/chainon.js"),
   detective: () => import("./ecrans/detective.js"),
@@ -14,6 +12,7 @@ const ECRANS_EXERCICE = {
 
 const ECRAN_FIN = () => import("./ecrans/fin.js");
 const ECRAN_MENU = () => import("./ecrans/menu.js");
+const ECRAN_MODELE = () => import("./ecrans/modele.js");
 
 const conteneur = document.getElementById("ecran");
 const PUBLIC_DEFAUT = "educateurs_cesa";
@@ -33,21 +32,6 @@ function stockageDisponible() {
   }
 }
 
-// Écran provisoire tant que l'écran du modèle n'est pas écrit.
-function ecranProvisoire(contexte) {
-  const { donnees, route } = contexte;
-  conteneur.replaceChildren(
-    el("section", { class: "carte" },
-      el("h1", {}, "Jeux (écran provisoire)"),
-      route.message ? message(route.message, "erreur") : null,
-      JEUX.map((j) => el("div", {},
-        el("h2", {}, `${j.ordre}. ${j.nom}`),
-        el("p", {}, (donnees[j.id] || []).map((ex) => [el("a", { href: `#${j.id}/${ex.id}` }, ex.id), " "])),
-      )),
-    ),
-  );
-}
-
 async function router(donnees, progression) {
   const route = analyser(location.hash, donnees);
   if (route.ecran === null) {
@@ -59,14 +43,10 @@ async function router(donnees, progression) {
   document.getElementById("bouton-memo").hidden = route.ecran !== "exercice" && route.ecran !== "fin";
   const charge = route.ecran === "exercice" ? ECRANS_EXERCICE[route.jeu]
     : route.ecran === "fin" ? ECRAN_FIN
-    : route.ecran === "jeux" ? ECRAN_MENU
-    : null;
-  if (charge) {
-    const module = await charge();
-    module.afficher(conteneur, contexte);
-  } else {
-    ecranProvisoire(contexte);
-  }
+    : route.ecran === "modele" ? ECRAN_MODELE
+    : ECRAN_MENU;
+  const module = await charge();
+  module.afficher(conteneur, contexte);
   window.scrollTo(0, 0);
   conteneur.focus({ preventScroll: true });
 }
@@ -83,6 +63,13 @@ async function demarrer() {
   }
   const progression = creerProgression(id, stockageDisponible());
   progression.purgerSiExpiree();
+  installerMemo({
+    donnees,
+    bouton: document.getElementById("bouton-memo"),
+    panneau: document.getElementById("memo"),
+    // Après chaque routage, routePrecedente vaut la route affichée.
+    routeCourante: () => routePrecedente,
+  });
   window.addEventListener("hashchange", () => router(donnees, progression));
   router(donnees, progression);
 }

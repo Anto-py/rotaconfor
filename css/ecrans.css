@@ -782,3 +782,201 @@ mark.surlignage {
     font-size: var(--text-lg);
   }
 }
+
+/* ========== ÉCRAN D'ENTRÉE (LE MODÈLE) ========== */
+/* Chronologie : entrée d'une carte toutes les 1,4 s (0,3 s, 1,7 s, 3,1 s, 4,5 s), puis emboîtement à 5,8 s
+   pendant 1,2 s, soit environ 7 s au total. Le JS active « Commencer » à la fin de modele-emboitement. */
+.modele {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md) 0 var(--space-xl);
+}
+/* Plein écran : l'en-tête répéterait le titre. */
+body:has(.modele) .entete { display: none; }
+/* « Passer l'animation » reste à portée pendant que la page suit les cartes. */
+.modele__haut {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  min-height: 44px;
+  background: var(--retro-paper);
+}
+.modele__titre { font-size: clamp(2.5rem, 10vw, 4.5rem); }
+.modele__sous-titre {
+  font-family: 'Oswald', sans-serif;
+  font-size: var(--text-lg);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--retro-teal);
+}
+.modele__bas { display: flex; justify-content: center; margin-top: var(--space-lg); }
+
+.modele__assemblage {
+  --ecart: 28px;
+  display: grid;
+  gap: var(--ecart);
+  margin-top: var(--space-md);
+  border-radius: var(--r-carte-sm);
+}
+
+.modele-carte {
+  --couleur: var(--retro-ink);
+  --couleur-texte: var(--retro-paper);
+  position: relative;
+  background: var(--retro-paper);
+  border: 2px solid var(--retro-ink);
+  border-left: 10px solid var(--couleur);
+  border-radius: var(--r-carte-sm);
+  padding: var(--space-md);
+}
+.modele-carte--role     { --couleur: var(--brique-role);     --couleur-texte: var(--brique-role-texte); }
+.modele-carte--tache    { --couleur: var(--brique-tache);    --couleur-texte: var(--brique-tache-texte); }
+.modele-carte--contexte { --couleur: var(--brique-contexte); --couleur-texte: var(--brique-contexte-texte); }
+.modele-carte--format   { --couleur: var(--brique-format);   --couleur-texte: var(--brique-format-texte); }
+
+/* Tenon : dépasse sous la carte et vient se loger dans la suivante quand l'écart se referme. */
+.modele-carte:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 40px;
+  bottom: -16px;
+  width: 40px;
+  height: 16px;
+  background: var(--couleur);
+  border: 2px solid var(--retro-ink);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+}
+
+.modele-carte__entete { display: flex; align-items: center; gap: var(--space-sm); }
+.modele-carte__pastille {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  font-family: var(--police-titre);
+  background: var(--couleur);
+  color: var(--couleur-texte);
+}
+.modele-carte__nom { font-size: var(--text-lg); }
+.modele-carte__definition {
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+  font-style: italic;
+}
+.modele-carte__exemple {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px dashed var(--retro-state-disabled);
+}
+
+/* État final : écart refermé, prompt encadré. */
+.modele.est-final .modele__assemblage {
+  gap: 0;
+  box-shadow: 8px 8px 0 var(--retro-teal);
+}
+
+/* Animation */
+.modele.est-anime .modele-carte {
+  animation: modele-entree 0.7s cubic-bezier(.2, .8, .3, 1.2) both;
+  animation-delay: calc(var(--i) * 1.4s + 0.3s);
+}
+.modele.est-anime .modele__assemblage {
+  animation: modele-emboitement 1.2s ease-in-out 5.8s both;
+}
+@keyframes modele-entree {
+  from { opacity: 0; transform: translateY(32px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes modele-emboitement {
+  0%   { gap: var(--ecart); box-shadow: 0 0 0 var(--retro-teal); }
+  70%  { gap: 0; box-shadow: 0 0 0 var(--retro-teal); }
+  100% { gap: 0; box-shadow: 8px 8px 0 var(--retro-teal); }
+}
+
+/* Grand écran : quatre colonnes, l'emboîtement se fait de gauche à droite et le tenon passe à droite. */
+@media (min-width: 900px) {
+  .modele__assemblage { grid-template-columns: repeat(4, 1fr); }
+  .modele-carte:not(:last-child)::after {
+    left: auto;
+    bottom: auto;
+    top: 40px;
+    right: -16px;
+    width: 16px;
+    height: 40px;
+    border: 2px solid var(--retro-ink);
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+  }
+  @keyframes modele-entree {
+    from { opacity: 0; transform: translateX(-32px) scale(0.96); }
+    to   { opacity: 1; transform: none; }
+  }
+}
+
+/* ========== TABLEAU DANS UNE RÉPONSE D'IA ========== */
+/* Rendu des tableaux Markdown des données (C2, réponse A). Sous 600 px, chaque ligne devient une fiche
+   où chaque cellule est précédée du nom de sa colonne (data-libelle). */
+.tableau-reponse { margin-block: var(--space-sm); overflow-x: auto; }
+.tableau-reponse table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  /* .reponse-ia coupe n'importe où pour éviter un débordement ; dans un tableau, cela hachait les mots. */
+  overflow-wrap: normal;
+}
+.tableau-reponse th { white-space: nowrap; }
+@media (min-width: 600px) {
+  .tableau-reponse td:first-child { white-space: nowrap; }
+}
+.tableau-reponse th,
+.tableau-reponse td {
+  border: 1px solid var(--retro-ink);
+  padding: var(--space-sm);
+  text-align: left;
+  vertical-align: top;
+}
+.tableau-reponse th {
+  background: var(--retro-ink);
+  color: var(--retro-paper);
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 599px) {
+  .tableau-reponse thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tableau-reponse table, .tableau-reponse tbody, .tableau-reponse tr { display: block; }
+  .tableau-reponse tr {
+    border: 1px solid var(--retro-ink);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-sm);
+    overflow: hidden;
+  }
+  .tableau-reponse td {
+    display: block;
+    border: none;
+    border-top: 1px dashed var(--retro-state-disabled);
+  }
+  .tableau-reponse td:first-child {
+    border-top: none;
+    background: var(--retro-ink);
+    color: var(--retro-paper);
+    font-weight: 600;
+  }
+  .tableau-reponse td[data-libelle]::before {
+    content: attr(data-libelle);
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.75;
+  }
+}

@@ -115,6 +115,10 @@ export function valider(donnees) {
           if (chaineNonVide(ex.reponse_b) && !ex.reponse_b.includes(e.texte)) {
             erreurs.push(etiquette + " : extrait " + (i + 1) + " absent de reponse_b");
           }
+          // Le surlignage découpe reponse_b autour de l'extrait : un « | » couperait un tableau en deux.
+          if (e.texte.includes("|")) {
+            erreurs.push(etiquette + " : extrait " + (i + 1) + " pris dans un tableau, à choisir hors tableau");
+          }
         });
         if (justes !== 1) {
           erreurs.push(etiquette + " : " + justes + " extraits justes, un seul attendu");
@@ -134,7 +138,12 @@ export function valider(donnees) {
       verifierCommuns(ex, etiquette, erreurs);
       verifierPrompt(ex.prompt, etiquette, erreurs);
       if (!chaineNonVide(ex.reponse)) erreurs.push(etiquette + " : reponse manquante ou invalide");
-      if (!chaineNonVide(ex.invisible)) erreurs.push(etiquette + " : invisible manquante ou invalide");
+      // Exactement un des deux : « invisible » (ce que la réponse ne laissait pas voir) ou « ajouts » (ce que l'IA a ajouté), chacun nourrit l'encadré de leçon.
+      const nInvisible = chaineNonVide(ex.invisible) ? 1 : 0;
+      const nAjouts = chaineNonVide(ex.ajouts) ? 1 : 0;
+      if (nInvisible + nAjouts !== 1) {
+        erreurs.push(etiquette + " : un seul des champs invisible ou ajouts attendu, " + (nInvisible + nAjouts) + " trouvé(s)");
+      }
     }
   }
 

@@ -23,10 +23,10 @@ test("pointsChainon tout faux", () => {
   assert.equal(pointsChainon(exerciceChainon, { brique: "role", extrait: 0 }), 0);
 });
 
-test("pointsDetective compte les cases plus le bonus", () => {
-  assert.equal(pointsDetective({ cases: [true, false, true, true], bonus: false }), 3);
-  assert.equal(pointsDetective({ cases: [true, true, true, true], bonus: true }), 5);
-  assert.equal(pointsDetective({ cases: [false, false, false, false], bonus: false }), 0);
+test("pointsDetective compte les cases, sans bonus", () => {
+  assert.equal(pointsDetective({ cases: [true, false, true, true] }), 3);
+  assert.equal(pointsDetective({ cases: [true, true, true, true] }), 4);
+  assert.equal(pointsDetective({ cases: [false, false, false, false] }), 0);
 });
 
 const S1 = donnees.saboteur.find((e) => e.id === "S1");
@@ -55,17 +55,17 @@ test("medaille aux seuils", () => {
 test("bilan d'un jeu à moitié répondu", () => {
   const exercices = [{ id: "D1" }, { id: "D2" }, { id: "D3" }, { id: "D4" }];
   const reponses = {
-    D1: { points: 5 },
+    D1: { points: 4 },
     D2: { points: 3 },
   };
   const b = bilan("detective", exercices, reponses);
   assert.equal(b.jeu, "detective");
-  assert.equal(b.max, 20);
-  assert.equal(b.total, 8);
-  assert.equal(b.pourcentage, 40);
+  assert.equal(b.max, 16);
+  assert.equal(b.total, 7);
+  assert.equal(b.pourcentage, 44);
   assert.equal(b.medaille, null);
   assert.equal(b.restants, 2);
   assert.equal(b.premierNonRepondu, "D3");
-  assert.deepEqual(b.lignes[1], { exercice: "D2", points: 3, max: 5 });
-  assert.deepEqual(b.lignes[2], { exercice: "D3", points: null, max: 5 });
+  assert.deepEqual(b.lignes[1], { exercice: "D2", points: 3, max: 4 });
+  assert.deepEqual(b.lignes[2], { exercice: "D3", points: null, max: 4 });
 });

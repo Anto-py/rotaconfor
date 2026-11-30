@@ -180,7 +180,7 @@ function panneauPrompt(exercice, noms, saisie, marquerVides) {
 
 // Comparaison, autocorrection et encadré, communs aux états 2 et 3.
 // En lecture seule, les cases reflètent la réponse enregistrée et sont toutes désactivées.
-// Retourne lire() : { cases, bonus } tels qu'affichés.
+// Retourne lire() : { cases } tels qu'affichés.
 function correction(section, exercice, noms, reponse, lectureSeule) {
   const saisie = saisieInitiale(reponse);
   section.append(comparaison(
@@ -211,16 +211,18 @@ function correction(section, exercice, noms, reponse, lectureSeule) {
   });
   section.append(fieldset);
 
-  const inputBonus = el("input", { type: "checkbox", disabled: lectureSeule, checked: lectureSeule && reponse.bonus === true });
+  // Encadré de leçon, jamais noté. « invisible » : ce que le prompt contenait sans trace dans la réponse ;
+  // « ajouts » : ce que l'IA a ajouté d'elle-même.
+  const lecon = exercice.invisible
+    ? ["Ce que la réponse ne laissait pas voir", exercice.invisible]
+    : ["Ce que l'IA a ajouté", exercice.ajouts];
   section.append(el("div", { class: "encadre-invisible" },
-    el("h2", {}, "Ce que la réponse ne laissait pas voir"),
-    el("p", {}, texteRiche(exercice.invisible)),
-    el("label", { class: "case" }, inputBonus, el("span", {}, "Je l'avais soupçonné")),
+    el("h2", {}, lecon[0]),
+    el("p", {}, texteRiche(lecon[1])),
   ));
 
   return () => ({
     cases: inputs.map(({ input, vide }) => !vide && input.checked),
-    bonus: inputBonus.checked,
   });
 }
 
@@ -229,9 +231,9 @@ function etape2(section, exercice, noms, reponse, progression, conteneur, contex
   const lire = correction(section, exercice, noms, reponse, false);
   const valider = el("button", { type: "button", class: "retro-btn" }, "Valider");
   valider.addEventListener("click", () => {
-    const { cases, bonus } = lire();
-    const points = pointsDetective({ cases, bonus });
-    progression.enregistrer(exercice.id, { cases, bonus, points });
+    const { cases } = lire();
+    const points = pointsDetective({ cases });
+    progression.enregistrer(exercice.id, { cases, points });
     afficher(conteneur, contexte);
   });
   section.append(el("div", { class: "actions" }, valider));
