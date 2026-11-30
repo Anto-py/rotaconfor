@@ -8,8 +8,12 @@ import { afficherSquelette, afficherErreur } from "./ecrans/chargement.js";
 // Écrans disponibles. Un jeu absent de cette table passe par l'écran provisoire.
 const ECRANS_EXERCICE = {
   chainon: () => import("./ecrans/chainon.js"),
+  detective: () => import("./ecrans/detective.js"),
   saboteur: () => import("./ecrans/saboteur.js"),
 };
+
+const ECRAN_FIN = () => import("./ecrans/fin.js");
+const ECRAN_MENU = () => import("./ecrans/menu.js");
 
 const conteneur = document.getElementById("ecran");
 const PUBLIC_DEFAUT = "educateurs_cesa";
@@ -29,7 +33,7 @@ function stockageDisponible() {
   }
 }
 
-// Écran provisoire tant que menu, modèle, fin et les autres jeux ne sont pas écrits.
+// Écran provisoire tant que l'écran du modèle n'est pas écrit.
 function ecranProvisoire(contexte) {
   const { donnees, route } = contexte;
   conteneur.replaceChildren(
@@ -52,8 +56,11 @@ async function router(donnees, progression) {
   }
   const contexte = { donnees, progression, route, routePrecedente };
   routePrecedente = route;
-  document.getElementById("bouton-memo").hidden = route.ecran !== "exercice";
-  const charge = route.ecran === "exercice" && ECRANS_EXERCICE[route.jeu];
+  document.getElementById("bouton-memo").hidden = route.ecran !== "exercice" && route.ecran !== "fin";
+  const charge = route.ecran === "exercice" ? ECRANS_EXERCICE[route.jeu]
+    : route.ecran === "fin" ? ECRAN_FIN
+    : route.ecran === "jeux" ? ECRAN_MENU
+    : null;
   if (charge) {
     const module = await charge();
     module.afficher(conteneur, contexte);

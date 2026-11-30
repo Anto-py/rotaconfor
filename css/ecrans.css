@@ -274,3 +274,511 @@ mark.surlignage {
     padding: var(--space-sm);
   }
 }
+
+/* ========== ÉCRAN DU DÉTECTIVE ========== */
+.ecran-detective {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+}
+
+.ecran-detective .consigne {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--retro-ink);
+  max-width: 65ch;
+}
+
+/* Champ de saisie par brique */
+.champ-brique {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  border-left: 8px solid var(--retro-ink);
+  border-top: 2px solid var(--retro-ink);
+  border-right: 2px solid var(--retro-ink);
+  border-bottom: 2px solid var(--retro-ink);
+  border-radius: var(--r-carte-sm);
+  padding: var(--space-md);
+  background: var(--retro-paper);
+  min-width: 0;
+}
+.champ-brique__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  cursor: pointer;
+}
+.champ-brique--role      { border-left-color: var(--brique-role); }
+.champ-brique--tache     { border-left-color: var(--brique-tache); }
+.champ-brique--contexte  { border-left-color: var(--brique-contexte); }
+.champ-brique--format    { border-left-color: var(--brique-format); }
+
+.champ-brique--role      .brique__pastille { background: var(--brique-role);     color: var(--brique-role-texte); }
+.champ-brique--tache     .brique__pastille { background: var(--brique-tache);    color: var(--brique-tache-texte); }
+.champ-brique--contexte  .brique__pastille { background: var(--brique-contexte); color: var(--brique-contexte-texte); }
+.champ-brique--format    .brique__pastille { background: var(--brique-format);   color: var(--brique-format-texte); }
+
+.champ-brique__saisie {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--police-texte);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--retro-ink);
+  background: var(--retro-paper);
+  border: 2px solid var(--retro-ink);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  resize: vertical;
+  min-height: 6rem;
+  overflow-wrap: anywhere;
+}
+.champ-brique__saisie:focus-visible {
+  outline: 3px solid var(--retro-ink);
+  outline-offset: 2px;
+  border-color: var(--retro-ink);
+}
+
+/* Prompt reconstitué (deux panneaux de comparaison) */
+.prompt-detective {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.brique--vide .brique__texte {
+  font-style: italic;
+  color: var(--retro-state-disabled);
+}
+
+/* Autocorrection */
+.autocorrection {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.autocorrection > legend {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--retro-ink);
+  padding-bottom: var(--space-sm);
+}
+.autocorrection .case {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.autocorrection .case .brique__pastille {
+  flex: 0 0 auto;
+}
+
+/* Encadré « invisible » */
+.encadre-invisible {
+  border: 3px solid var(--retro-jaune);
+  background: var(--retro-paper);
+  border-radius: var(--r-carte-sm);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.encadre-invisible h2 {
+  font-size: var(--text-lg);
+  color: var(--retro-ink);
+}
+
+/* Rappel des choix */
+.ecran-detective p.rappel-choix {
+  font-size: var(--text-sm);
+  color: var(--retro-teal-sombre);
+  font-style: italic;
+}
+
+/* Sous 375 px : rien ne déborde horizontalement */
+@media (max-width: 374px) {
+  .ecran-detective {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .ecran-detective .consigne {
+    font-size: var(--text-md);
+  }
+  .champ-brique {
+    padding: var(--space-sm);
+  }
+  .ecran-detective .reponse-ia {
+    padding: var(--space-sm);
+  }
+}
+
+/* ========== ÉCRAN DE FIN ========== */
+.ecran-fin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+}
+
+/* ---------- Podium ---------- */
+.podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-sm);
+  max-width: 360px;
+  margin: 0 auto;
+  padding-top: var(--space-lg);
+}
+
+.podium__marche {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  background: var(--retro-ink);
+  color: var(--retro-paper);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  position: relative;
+  overflow: visible;
+  transform-origin: bottom;
+}
+.podium__marche--1 { height: 120px; flex-grow: 1.2; }
+.podium__marche--2 { height: 90px; flex-grow: 1; }
+.podium__marche--3 { height: 64px; flex-grow: 1; }
+
+.podium__marche__bloc {
+  position: absolute;
+  bottom: 100%;
+  margin-bottom: var(--space-xs);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.podium__rang {
+  font-family: var(--police-titre);
+  font-size: var(--text-2xl);
+  line-height: 1;
+  color: var(--retro-paper);
+  padding-bottom: var(--space-sm);
+}
+
+/* ---------- Médaille ---------- */
+.medaille {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid var(--retro-ink);
+  color: var(--medaille-texte);
+  background: var(--retro-jaune);
+  display: grid;
+  place-items: center;
+}
+.medaille--or     { background: var(--medaille-or); }
+.medaille--argent { background: var(--medaille-argent); }
+.medaille--bronze { background: var(--medaille-bronze); }
+
+/* ---------- Libellé ---------- */
+.podium__libelle {
+  text-align: center;
+  font-family: var(--police-titre);
+  font-size: var(--text-xl);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--retro-ink);
+  margin-top: var(--space-md);
+}
+
+/* ---------- Animation ---------- */
+@keyframes marche-monte {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes medaille-tombe {
+  0%   { transform: translateY(-160px) scale(0.85); opacity: 0; }
+  60%  { transform: translateY(0) scale(1); opacity: 1; }
+  75%  { transform: translateY(-14px) scale(1); }
+  90%  { transform: translateY(0) scale(1); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.podium--anime .podium__marche {
+  animation: marche-monte 0.5s ease-out both;
+}
+.podium--anime .podium__marche--2 { animation-delay: 0s; }
+.podium--anime .podium__marche--1 { animation-delay: 150ms; }
+.podium--anime .podium__marche--3 { animation-delay: 300ms; }
+
+.podium--anime .medaille {
+  animation: medaille-tombe 0.9s ease-out both;
+  animation-delay: 750ms;
+}
+
+/* ---------- Encouragement ---------- */
+.encouragement {
+  border: 3px solid var(--retro-ink);
+  border-radius: var(--r-carte-sm);
+  padding: var(--space-md);
+  background: var(--retro-paper);
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* ---------- Tableau ---------- */
+.table-defilement {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.table-bilan {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  color: var(--retro-ink);
+}
+.table-bilan caption {
+  caption-side: top;
+  text-align: left;
+  font-family: var(--police-titre);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: var(--text-lg);
+  padding-bottom: var(--space-sm);
+  color: var(--retro-ink);
+}
+.table-bilan th,
+.table-bilan td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid rgba(13, 22, 23, 0.2);
+  text-align: left;
+  vertical-align: top;
+}
+.table-bilan th {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--retro-teal-sombre);
+  border-bottom: 2px solid var(--retro-ink);
+}
+.table-bilan a {
+  color: var(--retro-teal-sombre);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.table-bilan a:hover { color: var(--retro-ink); }
+.table-bilan a:focus-visible {
+  outline: 3px solid var(--retro-ink);
+  outline-offset: 2px;
+}
+.table-bilan tr.est-vide td {
+  color: var(--retro-state-disabled);
+}
+.table-bilan tr.est-vide a { color: var(--retro-state-disabled); }
+.table-bilan tfoot td {
+  font-weight: 700;
+  border-top: 2px solid var(--retro-ink);
+  border-bottom: none;
+}
+
+/* Sous 375 px : rien ne déborde horizontalement */
+@media (max-width: 374px) {
+  .ecran-fin {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .podium {
+    max-width: 100%;
+  }
+  .medaille {
+    width: 44px;
+    height: 44px;
+  }
+  .table-bilan th,
+  .table-bilan td {
+    padding: var(--space-sm);
+  }
+}
+
+/* ========== MENU DES JEUX ========== */
+.ecran-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+}
+
+.ecran-menu > h1 {
+  color: var(--retro-ink);
+}
+
+/* ---------- Liste des cartes ---------- */
+.cartes-jeux {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+@media (min-width: 900px) {
+  .cartes-jeux {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.cartes-jeux > li {
+  display: block;
+  min-width: 0;
+}
+
+/* ---------- Carte de jeu ---------- */
+.carte-jeu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  block-size: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-lg);
+  min-height: 120px;
+  background: var(--retro-paper);
+  border: 3px solid var(--retro-ink);
+  border-radius: var(--r-carte);
+  box-shadow: 5px 5px 0 var(--retro-ink);
+  color: var(--retro-ink);
+  text-decoration: none;
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+.carte-jeu:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 7px 7px 0 var(--retro-ink);
+}
+.carte-jeu:focus-visible {
+  outline: 3px solid var(--retro-ink);
+  outline-offset: 3px;
+}
+
+.carte-jeu__numero {
+  font-family: var(--police-titre);
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
+  line-height: 1;
+  color: var(--retro-ink);
+  letter-spacing: 0.02em;
+}
+
+.carte-jeu__verbe {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--retro-teal-sombre);
+}
+
+.carte-jeu__nom {
+  font-size: var(--text-xl);
+  color: var(--retro-ink);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Carte conseillée ---------- */
+.carte-jeu.est-conseille {
+  border-color: var(--retro-jaune);
+  box-shadow:
+    5px 5px 0 var(--retro-ink),
+    0 0 0 4px var(--retro-jaune),
+    0 0 16px 2px var(--retro-jaune);
+}
+.carte-jeu.est-conseille:hover {
+  box-shadow:
+    7px 7px 0 var(--retro-ink),
+    0 0 0 4px var(--retro-jaune),
+    0 0 16px 2px var(--retro-jaune);
+}
+
+.carte-jeu__conseil {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-xs);
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--retro-jaune);
+  color: var(--retro-ink);
+  border: 2px solid var(--retro-ink);
+}
+
+/* ---------- Zone d'état ---------- */
+.carte-jeu__etat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: auto;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 500;
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+  color: var(--retro-ink);
+}
+
+/* ---------- Barre de progression ---------- */
+.barre {
+  inline-size: 100%;
+  block-size: 10px;
+  background: var(--retro-paper);
+  border: 2px solid var(--retro-ink);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.barre__remplissage {
+  block-size: 100%;
+  inline-size: 0;
+  background: var(--retro-ink);
+  transition: width .25s ease;
+}
+
+/* ---------- Médaille réduite dans la carte ---------- */
+.carte-jeu .medaille {
+  width: 32px;
+  height: 32px;
+  border-width: 2px;
+  flex: 0 0 auto;
+  display: inline-grid;
+}
+
+/* ---------- Pied du menu ---------- */
+.pied-menu {
+  margin-top: var(--space-md);
+}
+
+/* Sous 375 px : rien ne déborde horizontalement */
+@media (max-width: 374px) {
+  .ecran-menu {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .carte-jeu {
+    padding: var(--space-md);
+  }
+  .carte-jeu__nom {
+    font-size: var(--text-lg);
+  }
+}

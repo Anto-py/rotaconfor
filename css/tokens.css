@@ -50,5 +50,11 @@
   --brique-contexte-texte: var(--retro-ink);
   --brique-format: var(--retro-ink);
   --brique-format-texte: var(--retro-paper);
+
+  /* Médailles : hors du teal et de l'orange, réservés au juste et au faux */
+  --medaille-or: var(--retro-jaune);
+  --medaille-argent: #A9B0AE;
+  --medaille-bronze: #9C5B32;
+  --medaille-texte: var(--retro-ink);
 }
 
