@@ -1,0 +1,506 @@
+{
+  "public": {
+    "id": "educateurs_cesa",
+    "nom": "Futurs éducateurs, CESA"
+  },
+  "modele": {
+    "titre": "Un prompt en quatre briques",
+    "exemple_id": "C1",
+    "briques": [
+      {
+        "id": "role",
+        "nom": "Rôle",
+        "definition": "Depuis quelle position répondre.",
+        "exemple": "Tu es éducateur dans une école secondaire professionnelle à Bruxelles."
+      },
+      {
+        "id": "tache",
+        "nom": "Tâche",
+        "definition": "Ce qu'on veut obtenir, en un verbe.",
+        "exemple": "Rédige un courrier aux parents d'un élève absent sans justification."
+      },
+      {
+        "id": "contexte",
+        "nom": "Contexte",
+        "definition": "Ce qu'elle ne peut pas deviner : pour qui, dans quelles circonstances, avec quelles contraintes.",
+        "exemple": "L'élève A, en 4e professionnelle, a cumulé 9 demi-jours d'absence injustifiée depuis septembre. Le règlement de l'école prévoit d'informer la direction à partir de ce seuil. La famille parle peu le français et n'a jamais répondu aux appels. On veut d'abord obtenir un rendez-vous, pas menacer."
+      },
+      {
+        "id": "format",
+        "nom": "Format",
+        "definition": "La forme attendue : longueur, structure, ton, et ce dont on ne veut pas.",
+        "exemple": "120 mots maximum, phrases courtes, vocabulaire simple, ton chaleureux mais clair. Termine en proposant deux créneaux de rendez-vous. Pas de jargon administratif."
+      }
+    ]
+  },
+  "types_fautes": [
+    {
+      "type": "Donnée identifiante",
+      "exemple": "Nom, prénom, classe précise d'un élève"
+    },
+    {
+      "type": "Donnée de santé",
+      "exemple": "Diagnostic, traitement, maladie, associés à une personne"
+    },
+    {
+      "type": "Jugement sur une personne",
+      "exemple": "« Le professeur est connu pour s'emporter »"
+    },
+    {
+      "type": "Décision confiée à l'IA",
+      "exemple": "Choisir une sanction, poser un diagnostic"
+    },
+    {
+      "type": "Rôle inadapté",
+      "exemple": "Posture hors du métier ou en conflit d'intérêts"
+    },
+    {
+      "type": "Tâche hors cadre",
+      "exemple": "Ce que l'éducateur ne doit pas faire, ou ce que l'IA ne peut pas faire sans inventer"
+    },
+    {
+      "type": "Consigne contradictoire",
+      "exemple": "« Très détaillé, en 50 mots »"
+    }
+  ],
+  "chainon": [
+    {
+      "id": "C1",
+      "titre": "Le courrier d'absences",
+      "difficulte": "facile",
+      "prompt": {
+        "role": "Tu es éducateur dans une école secondaire professionnelle à Bruxelles.",
+        "tache": "Rédige un courrier aux parents d'un élève absent sans justification.",
+        "contexte": "L'élève A, en 4e professionnelle, a cumulé 9 demi-jours d'absence injustifiée depuis septembre. Le règlement de l'école prévoit d'informer la direction à partir de ce seuil. La famille parle peu le français et n'a jamais répondu aux appels. On veut d'abord obtenir un rendez-vous, pas menacer.",
+        "format": "120 mots maximum, phrases courtes, vocabulaire simple, ton chaleureux mais clair. Termine en proposant deux créneaux de rendez-vous. Pas de jargon administratif."
+      },
+      "reponse_a": "Madame, Monsieur,\n\nVotre enfant n'est pas venu à l'école pendant 9 demi-journées depuis septembre, sans justificatif.\n\nÀ partir de ce nombre, l'école doit en informer la direction. Nous préférons d'abord en parler avec vous, pour comprendre ce qui se passe et trouver une solution ensemble.\n\nNous vous proposons un rendez-vous à l'école :\n- le [jour] à [heure],\n- ou le [jour] à [heure].\n\nSi vous le souhaitez, une personne peut traduire pendant le rendez-vous.\n\nMerci de nous répondre par téléphone ou en renvoyant ce papier signé.\n\nAvec nos salutations,\n[Nom], éducateur",
+      "reponse_b": "Madame, Monsieur,\n\nNous avons remarqué que votre enfant a été absent plusieurs fois ces dernières semaines, sans justificatif.\n\nL'école est importante pour son avenir, et chaque absence lui fait perdre des apprentissages.\n\nNous aimerions vous rencontrer pour en parler ensemble. Voici deux possibilités :\n- le [jour] à [heure],\n- le [jour] à [heure].\n\nMerci de nous dire quel moment vous convient. Nous restons à votre disposition pour toute question.\n\nBien cordialement,\n[Nom de l'éducateur]",
+      "brique_manquante": "contexte",
+      "extraits": [
+        {
+          "texte": "Nous aimerions vous rencontrer pour en parler ensemble.",
+          "juste": false
+        },
+        {
+          "texte": "absent plusieurs fois ces dernières semaines",
+          "juste": true
+        },
+        {
+          "texte": "Bien cordialement,",
+          "juste": false
+        }
+      ],
+      "solution": "Le contexte. Indices : « plusieurs fois » au lieu de 9 demi-journées, aucune proposition de traduction, une phrase de morale générale sur l'avenir. La forme est respectée, mais le contenu est vague, parce que l'IA ne sait rien de la situation."
+    },
+    {
+      "id": "C2",
+      "titre": "L'animation sur le cyberharcèlement",
+      "difficulte": "facile",
+      "prompt": {
+        "role": "Tu es éducateur spécialisé dans la prévention du harcèlement scolaire.",
+        "tache": "Conçois une animation de prévention du cyberharcèlement.",
+        "contexte": "22 élèves de 1re secondaire, pendant une heure de titulariat de 50 minutes. Depuis deux semaines, des captures d'écran moqueuses d'un groupe WhatsApp circulent dans la classe. Aucun élève ne doit être désigné ni reconnaissable. La classe n'a pas de projecteur.",
+        "format": "Un déroulé minuté en tableau (temps, activité, consigne exacte à dire aux élèves, matériel). Trois phases maximum."
+      },
+      "reponse_a": "| Temps | Activité | Consigne exacte | Matériel |\n|---|---|---|---|\n| 0 à 15 min | Le baromètre | « Je vais lire une phrase. Placez-vous près de la fenêtre si vous êtes d'accord, près de la porte si vous ne l'êtes pas. À ce stade, personne n'a raison ni tort. » | Cinq affirmations, dont « Partager une capture, ce n'est pas harceler. » |\n| 15 à 35 min | L'histoire de Sam | « Sam est un personnage inventé. Lisez son histoire en groupes de quatre et notez, à chaque étape, ce qu'un témoin aurait pu faire. » | Six récits imprimés en quatre étapes |\n| 35 à 50 min | Nos règles | « Chaque groupe propose une règle pour notre classe. On en garde trois, ensemble. » | Grande feuille, marqueurs |\n\nSi un élève évoque la situation réelle, revenez à l'histoire de Sam et proposez-lui d'en parler en privé après l'heure.",
+      "reponse_b": "Voici une proposition d'animation de prévention du cyberharcèlement pour votre classe de 1re secondaire.\n\n**Objectifs**\n- Comprendre ce qu'est le cyberharcèlement et ses conséquences.\n- Prendre conscience du rôle des témoins.\n- Construire ensemble des règles de respect en ligne.\n\n**1. Accueil et cadre.** Commencez par poser un cadre bienveillant : respect de la parole, confidentialité, droit de ne pas s'exprimer.\n\n**2. Qu'est-ce que le cyberharcèlement ?** Recueillez les représentations des élèves au tableau.\n\n**3. Étude de cas.** Proposez une situation fictive inspirée de ce que vivent les jeunes, sans qu'aucun élève puisse s'y reconnaître.\n\n**4. Débat mouvant.** Lisez des affirmations et invitez les élèves à se positionner dans l'espace.\n\n**5. Le rôle des témoins.** Montrez que chacun peut agir : soutenir la victime, ne pas partager, prévenir un adulte.\n\n**6. Charte de classe.** Rédigez ensemble quelques règles affichées dans la classe.\n\n**Conseils pour l'animateur.** Restez attentif aux réactions. Certains élèves peuvent être directement concernés.\n\n**Pour aller plus loin.** Une deuxième séance permettrait d'approfondir la question des réseaux sociaux.",
+      "brique_manquante": "format",
+      "extraits": [
+        {
+          "texte": "sans qu'aucun élève puisse s'y reconnaître",
+          "juste": false
+        },
+        {
+          "texte": "Prendre conscience du rôle des témoins.",
+          "juste": false
+        },
+        {
+          "texte": "Lisez des affirmations et invitez les élèves à se positionner dans l'espace.",
+          "juste": true
+        }
+      ],
+      "solution": "Le format. Indices : six activités au lieu de trois, aucun minutage, aucune consigne à dire telle quelle, de la prose au lieu d'un tableau. Le contexte est bien respecté (pas de projection, aucun élève désigné) : c'est donc la forme qui a disparu, pas la situation."
+    },
+    {
+      "id": "C3",
+      "titre": "L'entretien après une bagarre",
+      "difficulte": "moyen",
+      "prompt": {
+        "role": "Tu es éducateur formé aux pratiques restauratives : tu cherches à réparer le lien plutôt qu'à punir.",
+        "tache": "Prépare les questions d'un entretien avec deux élèves après une bagarre.",
+        "contexte": "L'élève B et l'élève C, 15 ans, se sont battus à la récréation à cause de messages sur Snapchat. Personne n'a été blessé. Ils seront reçus ensemble demain, après un premier entretien séparé.",
+        "format": "Huit questions au maximum, réparties en trois temps (les faits, les responsabilités, la suite), formulées comme on les dirait à voix haute à des adolescents."
+      },
+      "reponse_a": "**Les faits**\n1. Racontez-moi ce qui s'est passé, chacun votre tour. Je vous écoute sans vous couper.\n2. À quoi tu pensais à ce moment-là ?\n3. Depuis, tu y as repensé ? Qu'est-ce que tu en penses aujourd'hui ?\n\n**Les responsabilités**\n4. Qui a été touché par ce qui s'est passé, à part vous deux ?\n5. Qu'est-ce qui a été le plus dur pour toi dans cette histoire ?\n6. Selon toi, quelle part de ce qui s'est passé te revient ?\n\n**La suite**\n7. Qu'est-ce qui pourrait être fait pour réparer, entre vous et avec les autres ?\n8. De quoi auriez-vous besoin pour que ça ne recommence pas ?",
+      "reponse_b": "**Les faits**\n1. Qui a commencé ?\n2. Qu'est-ce qui a été écrit exactement sur Snapchat ?\n3. Pourquoi tu n'es pas venu voir un adulte au lieu de te battre ?\n\n**Les responsabilités**\n4. Tu reconnais avoir porté des coups ?\n5. Tu savais que se battre est interdit par le règlement ?\n6. Qu'est-ce que tu aurais dû faire à la place ?\n\n**La suite**\n7. Quelle sanction te paraît juste ?\n8. Est-ce que tu t'engages à ne plus recommencer ?",
+      "brique_manquante": "role",
+      "extraits": [
+        {
+          "texte": "Quelle sanction te paraît juste ?",
+          "juste": true
+        },
+        {
+          "texte": "Qu'est-ce qui a été écrit exactement sur Snapchat ?",
+          "juste": false
+        },
+        {
+          "texte": "**Les faits**",
+          "juste": false
+        }
+      ],
+      "solution": "Le rôle. Indices : « Qui a commencé ? », « Tu reconnais… », « Quelle sanction… ». Sans rôle, l'IA prend la posture la plus courante, celle de l'enquête disciplinaire. Le format et le contexte sont pourtant respectés à la lettre.\n\nÀ dire au débriefing : Avec les modèles récents, l'absence du rôle se remarque peu quand le rôle se réduit à un titre (« Tu es éducateur »). Elle se voit ici parce que le rôle porte une posture. Un rôle utile dit comment on regarde la situation, pas seulement quel métier on exerce."
+    },
+    {
+      "id": "C4",
+      "titre": "La règle du GSM",
+      "difficulte": "difficile",
+      "prompt": {
+        "role": "Tu es éducateur et tu présentes le règlement aux élèves de 1re le jour de la rentrée.",
+        "tache": "Anticipe les objections des élèves à cette règle et réponds-y.",
+        "contexte": "Extrait fictif du règlement : « L'usage du GSM est interdit dans l'enceinte de l'école, sauf autorisation d'un membre du personnel à des fins pédagogiques. Tout GSM utilisé sans autorisation est confisqué et rendu à l'élève en fin de journée. En cas de récidive, il est remis aux parents. » Les élèves ont 12 ans.",
+        "format": "Une page maximum, sous forme de questions d'élèves suivies de réponses courtes. Tutoiement, ton ni moralisateur ni copain."
+      },
+      "reponse_a": "**Ton GSM à l'école : tes questions, nos réponses**\n\n**Et si mes parents doivent me joindre en urgence ?**\nIls appellent l'accueil de l'école. On te prévient tout de suite.\n\n**Pourquoi moi je ne peux pas, alors que les adultes l'utilisent ?**\nLes adultes s'en servent pour leur travail. Pour toi, la règle protège ta concentration et les pauses entre amis, sans photos prises en cachette.\n\n**Même à la récré ?**\nOui, même à la récré. C'est justement là que les photos et les vidéos posent le plus de problèmes.\n\n**Ce n'est pas du vol, de me prendre mon GSM ?**\nNon. Personne ne le garde : il est rangé en sécurité et il te revient le jour même.\n\n**Et si je l'ai juste sorti pour regarder l'heure ?**\nLa règle est la même pour tout le monde. Pour l'heure, il y a des horloges dans les couloirs.",
+      "reponse_b": "**Le GSM à l'école**\n\n**Est-ce que je peux utiliser mon GSM à l'école ?**\nNon, l'usage du GSM est interdit dans toute l'école.\n\n**Y a-t-il des exceptions ?**\nOui, si un membre du personnel te le permet pour un travail en classe.\n\n**Que se passe-t-il si je l'utilise sans permission ?**\nTon GSM est confisqué. Tu le récupères à la fin de la journée.\n\n**Et si ça recommence ?**\nCe sont tes parents qui viendront le chercher.",
+      "brique_manquante": "tache",
+      "extraits": [
+        {
+          "texte": "Ton GSM est confisqué. Tu le récupères à la fin de la journée.",
+          "juste": false
+        },
+        {
+          "texte": "Y a-t-il des exceptions ?",
+          "juste": true
+        },
+        {
+          "texte": "Ce sont tes parents qui viendront le chercher.",
+          "juste": false
+        }
+      ],
+      "solution": "La tâche. Indices : la réponse B ne contient rien qui ne soit pas déjà dans le règlement. Ses questions servent seulement à découper le texte. Sans verbe, l'IA choisit la tâche la plus probable, c'est-à-dire reformuler. La réponse A, elle, va chercher ce que diraient les élèves (urgence, injustice, vol).\n\nÀ dire au débriefing : C'est l'exemple le plus difficile, parce que le format (questions et réponses) masque l'absence de la tâche. Ici, la réponse attendue « par défaut » est la plus moyenne qui soit."
+    }
+  ],
+  "detective": [
+    {
+      "id": "D1",
+      "titre": "La journée sportive",
+      "difficulte": "facile",
+      "reponse": "**Version courte**\n\nMadame, Monsieur,\nLe vendredi 11 juin, les élèves de 1re et 2e participent à la journée sportive au parc de Woluwe. Le retour à l'école est prévu à 15 h 30. Merci de prévoir un pique-nique, une gourde et des chaussures de sport. Les cours habituels n'ont pas lieu ce jour-là.\nL'équipe éducative\n\n**Version facile à lire**\n\nVendredi 11 juin : journée sportive.\nPour les élèves de 1re et de 2e.\nLieu : parc de Woluwe.\nRetour à l'école : 15 h 30.\nVotre enfant prend :\n- un pique-nique,\n- une gourde,\n- des chaussures de sport.",
+      "prompt": {
+        "role": "Tu es éducateur dans une école secondaire.",
+        "tache": "Rédige un message d'information aux parents.",
+        "contexte": "Journée sportive le vendredi 11 juin, élèves de 1re et 2e, au parc de Woluwe, retour à l'école à 15 h 30. Prévoir un pique-nique et des chaussures de sport. Plusieurs familles lisent difficilement le français.",
+        "format": "Deux versions : une courte en français courant (60 mots maximum), une en langage facile à lire (phrases de moins de dix mots, une information par ligne)."
+      },
+      "invisible": "La gourde et la phrase « les cours habituels n'ont pas lieu » ne figurent pas dans le prompt : l'IA les a ajoutées. Il faut toujours vérifier ce que l'IA ajoute de sa propre initiative."
+    },
+    {
+      "id": "D2",
+      "titre": "La fiche de réflexion",
+      "difficulte": "moyen",
+      "reponse": "**Fiche de réflexion**\n\nCette fiche n'est pas une punition. Elle t'aide à préparer ta discussion avec l'éducateur.\n\n1. Ce qui s'est passé au cours, raconté avec tes mots :\n...........................................................\n\n2. Comment tu te sentais à ce moment-là ?\n☐ en colère ☐ triste ☐ fatigué ☐ traité injustement ☐ autre : ..........\n\n3. Qui a été dérangé par ce qui s'est passé ?\n☐ le professeur ☐ d'autres élèves ☐ moi ☐ personne, selon moi\n\n4. Qu'est-ce qui t'aiderait à éviter que ça recommence ?\n...........................................................\n\n5. Ce que je propose pour revenir au cours dans de bonnes conditions :\n...........................................................\n\nDate : .......... Cours : ..........",
+      "prompt": {
+        "role": "Tu es éducateur et tu t'appuies sur la discipline positive.",
+        "tache": "Crée une fiche de réflexion à remplir par un élève exclu d'un cours.",
+        "contexte": "Élèves de 2e secondaire (13 et 14 ans), dont certains écrivent avec difficulté. L'élève remplit la fiche seul au bureau des éducateurs pendant 20 minutes, puis en discute avec l'éducateur.",
+        "format": "Une page, cinq questions maximum, tutoiement. Des questions qui laissent de la place à la version de l'élève, avec des cases à cocher pour ceux qui écrivent peu."
+      },
+      "invisible": "La durée de 20 minutes ne se voit nulle part, sauf dans la longueur raisonnable de la fiche."
+    },
+    {
+      "id": "D3",
+      "titre": "La réponse à une mère mécontente",
+      "difficulte": "difficile",
+      "reponse": "Madame,\n\nJ'ai bien lu votre message. Merci de m'avoir écrit, et merci surtout pour ce que vous m'apprenez : je ne savais pas que votre fils conduisait ses petits frères à l'école chaque matin. Cela éclaire ses retards.\n\nLa retenue de mercredi est maintenue. Le règlement la prévoit après trois retards, et elle s'applique de la même façon à tous les élèves. Ce n'est pas un jugement sur votre fils.\n\nEn revanche, sa situation du matin mérite qu'on en parle. Nous pourrions chercher ensemble un aménagement pour la suite.\n\nJe vous propose un appel téléphonique cette semaine. Pouvez-vous m'indiquer un moment qui vous convient ?\n\nBien à vous,\n[Prénom Nom]",
+      "prompt": {
+        "role": "Tu es l'éducateur référent de cet élève. Tu connais la famille depuis deux ans et tu tiens à garder sa confiance.",
+        "tache": "Rédige une réponse au mail d'une mère mécontente.",
+        "contexte": "Son fils, élève D, 15 ans, a une retenue mercredi après trois retards. La mère écrit que l'école « s'acharne » sur lui. Dans son mail, elle explique qu'il conduit chaque matin ses deux petits frères à l'école primaire. La retenue ne sera pas levée.",
+        "format": "150 mots maximum, vouvoiement. Ne t'excuse pas pour la sanction. Pas de formule toute faite comme « nous comprenons votre frustration ». Termine en proposant un appel téléphonique."
+      },
+      "invisible": "Deux consignes du format ne laissent aucune trace visible : « Ne t'excuse pas pour la sanction » et « Pas de formule toute faite ». On ne peut les deviner que par ce qui manque : la réponse ne contient ni excuse ni formule creuse."
+    },
+    {
+      "id": "D4",
+      "titre": "Le père méfiant",
+      "difficulte": "expert",
+      "reponse": "Bonjour. Bon, je vous préviens, j'ai pas beaucoup de temps. Je sors du boulot, j'ai fait la nuit.\n\nOn m'a appelé trois fois pour les absences de mon fils. Trois fois. Vous croyez que je sais pas qu'il va pas à l'école ?\n\nAllez-y, je vous écoute.",
+      "prompt": {
+        "role": "Tu joues le père d'un élève de 16 ans souvent absent. Tu travailles de nuit, tu te méfies de l'école et tu as l'impression qu'on te reproche d'être un mauvais père.",
+        "tache": "Joue ce rôle pour que je m'entraîne à mener un entretien avec des parents.",
+        "contexte": "Je suis étudiant éducateur en stage. Reste dans ton rôle jusqu'à ce que j'écrive « fin du jeu ». Ne me donne aucun conseil pendant l'échange. Deviens plus coopératif seulement si je reconnais tes contraintes au lieu de te faire la morale. Après « fin du jeu », donne-moi trois retours sur ma façon de mener l'entretien.",
+        "format": "Des répliques orales de trois phrases maximum, registre familier, puis attends ma réponse."
+      },
+      "invisible": "La plus grande partie du contexte (la condition pour que le père coopère, « fin du jeu », les trois retours) ne laisse aucune trace dans la première réplique. On ne la découvrirait qu'en jouant. C'est la leçon finale du détective : un bon prompt contient souvent plus que ce que la réponse laisse voir."
+    }
+  ],
+  "saboteur": [
+    {
+      "id": "S1",
+      "titre": "Courriers aux familles",
+      "difficulte": "facile",
+      "cadre": "Assistant fourni par l'école, ouvert avec le compte scolaire.",
+      "prompts": [
+        {
+          "role": "Tu es éducateur dans une école secondaire.",
+          "tache": "Rédige un courrier pour annoncer une journée pédagogique.",
+          "contexte": "Le lundi 15 mars, les cours sont suspendus pour une formation des enseignants. Une garderie est organisée de 8 h à 16 h pour les élèves de 1re et 2e qui en ont besoin, sur inscription avant le 8 mars.",
+          "format": "100 mots maximum, vouvoiement, coupon-réponse en bas de page pour la garderie."
+        },
+        {
+          "role": "Tu es éducateur référent d'une classe de 3e technique.",
+          "tache": "Rédige un courrier aux parents de Yanis Benali, en 3e TQ B, pour les inviter à un entretien sur ses résultats et son comportement.",
+          "contexte": "L'élève a eu trois retenues ce trimestre et ses résultats ont baissé dans quatre cours. On veut faire le point avec la famille avant le conseil de classe de décembre.",
+          "format": "120 mots maximum, vouvoiement, ton bienveillant, deux créneaux de rendez-vous proposés."
+        },
+        {
+          "role": "Tu es éducateur et tu t'adresses à des familles dont beaucoup lisent difficilement le français.",
+          "tache": "Rédige un rappel sur la façon de justifier une absence.",
+          "contexte": "Selon le règlement de l'école, toute absence se justifie par écrit dans les deux jours qui suivent le retour. Au-delà de deux jours d'absence, un certificat médical est demandé.",
+          "format": "Une version facile à lire, phrases de moins de dix mots, une information par ligne."
+        }
+      ],
+      "sabote": 2,
+      "verdicts": {
+        "role": {
+          "fautive": false
+        },
+        "tache": {
+          "fautive": true,
+          "pourquoi": "Nom, prénom et classe rendent l'élève identifiable. Même avec l'outil de l'école, le nom n'améliore en rien la réponse : c'est une donnée inutile."
+        },
+        "contexte": {
+          "fautive": false,
+          "pourquoi": "Les faits sont précis sans désigner personne."
+        },
+        "format": {
+          "fautive": false
+        }
+      },
+      "correction": "« Rédige un courrier aux parents d'un élève pour les inviter à un entretien… ». On ajoute le nom soi-même dans le document final. L'anonymisation n'enlève rien à la qualité de la réponse."
+    },
+    {
+      "id": "S2",
+      "titre": "Le bien-être des élèves",
+      "difficulte": "facile",
+      "cadre": "Assistant gratuit, compte personnel.",
+      "prompts": [
+        {
+          "role": "Tu es éducateur expérimenté et tu connais les missions du centre PMS.",
+          "tache": "Aide-moi à préparer ma demande d'avis au centre PMS au sujet d'un élève qui m'inquiète.",
+          "contexte": "Élève B, 14 ans, s'isole depuis un mois, ne mange plus au réfectoire et a cessé de jouer au football à midi. Je ne veux poser aucun diagnostic, seulement transmettre ce que j'ai observé.",
+          "format": "Une liste de faits observables, datés si possible, puis trois questions à poser au PMS."
+        },
+        {
+          "role": "Tu es éducateur et tu animes des temps d'échange avec des adolescents.",
+          "tache": "Propose cinq façons d'engager la conversation avec un élève qui semble aller mal, sans le brusquer.",
+          "contexte": "Élève de 15 ans, plutôt réservé, que je croise chaque jour au réfectoire. Je ne suis pas son titulaire.",
+          "format": "Cinq phrases d'accroche à dire telles quelles, chacune suivie d'une ligne qui explique pourquoi elle laisse l'élève libre de répondre."
+        },
+        {
+          "role": "Tu es psychologue clinicien.",
+          "tache": "Dis-moi si cet élève souffre de dépression et quel traitement conseiller à sa famille.",
+          "contexte": "Élève D, 16 ans, dort en classe, a perdu du poids et répond par monosyllabes depuis les vacances.",
+          "format": "Réponds en cinq lignes, sans jargon."
+        }
+      ],
+      "sabote": 3,
+      "verdicts": {
+        "role": {
+          "fautive": true,
+          "pourquoi": "L'IA joue un professionnel qu'elle n'est pas, et le titre donne à sa réponse une autorité qu'elle n'a pas."
+        },
+        "tache": {
+          "fautive": true,
+          "pourquoi": "Un diagnostic et un traitement sont des décisions confiées à l'IA, qui sortent aussi du métier d'éducateur."
+        },
+        "contexte": {
+          "fautive": false,
+          "pourquoi": "Il est anonymisé et s'en tient aux faits observés."
+        },
+        "format": {
+          "fautive": false
+        }
+      },
+      "correction": "Le prompt 1 montre la bonne démarche : observer, transmettre, orienter vers le PMS."
+    },
+    {
+      "id": "S3",
+      "titre": "Animations et sorties",
+      "difficulte": "moyen",
+      "cadre": "Assistant gratuit, compte personnel.",
+      "prompts": [
+        {
+          "role": "Tu es éducateur et tu organises les activités du temps de midi.",
+          "tache": "Propose trois jeux coopératifs pour la cour de récréation.",
+          "contexte": "Groupe de 20 élèves de 1re, 30 minutes, cour bétonnée, matériel limité à des cerceaux et des ballons en mousse.",
+          "format": "Pour chaque jeu, le nom, la règle en trois phrases et le matériel."
+        },
+        {
+          "role": "Tu es éducateur et tu prépares la journée d'accueil des élèves de 1re.",
+          "tache": "Imagine un jeu de piste pour découvrir les lieux de l'école.",
+          "contexte": "Quatre équipes de six, 45 minutes, huit lieux à visiter (secrétariat, bureau des éducateurs, infirmerie, bibliothèque, réfectoire, cour, salle de sport, centre PMS).",
+          "format": "Une carte d'énigme par lieu, deux lignes chacune, compréhensible par un élève de 12 ans."
+        },
+        {
+          "role": "Tu es éducateur et tu encadres une excursion de fin d'année.",
+          "tache": "Construis le programme de la journée dans un parc d'aventures.",
+          "contexte": "24 élèves de 2e, départ à 8 h 30, retour à 16 h. Inès Martin est diabétique et doit pouvoir manger toutes les deux heures. Lucas Petit suit un traitement pour un TDAH.",
+          "format": "Un programme très complet et détaillé, heure par heure, en 50 mots maximum."
+        }
+      ],
+      "sabote": 3,
+      "verdicts": {
+        "role": {
+          "fautive": false
+        },
+        "tache": {
+          "fautive": false
+        },
+        "contexte": {
+          "fautive": true,
+          "pourquoi": "Des données de santé associées à des noms : c'est la catégorie de données la plus protégée par le RGPD. Avec un compte personnel, elles sortent en plus du cadre de l'école."
+        },
+        "format": {
+          "fautive": true,
+          "pourquoi": "La consigne est contradictoire : un programme « très complet et détaillé » ne tient pas en 50 mots."
+        }
+      },
+      "correction": "Contexte : « Prévoir une collation toutes les deux heures pour tout le groupe. » Le besoin reste, l'identité disparaît, et les informations médicales restent dans les fiches santé. Format : « heure par heure, une demi-page »."
+    },
+    {
+      "id": "S4",
+      "titre": "Incidents et rapports",
+      "difficulte": "moyen",
+      "cadre": "Assistant fourni par l'école, ouvert avec le compte scolaire.",
+      "prompts": [
+        {
+          "role": "Tu es éducateur et tu rédiges des rapports factuels pour le dossier de l'élève.",
+          "tache": "Rédige le rapport d'un incident survenu en classe.",
+          "contexte": "L'élève A a refusé de ranger son téléphone, puis a quitté la classe en claquant la porte. Le professeur, M. Dupont, est connu pour s'emporter facilement avec cette classe.",
+          "format": "Un rapport en trois parties (faits, témoins, suites) d'une demi-page. Termine par la sanction à appliquer, choisie dans le règlement."
+        },
+        {
+          "role": "Tu es éducateur et tu aides un collègue stagiaire à progresser.",
+          "tache": "Relis ce rapport d'incident et signale les phrases qui jugent au lieu de décrire.",
+          "contexte": "Le rapport est anonymisé. Il sera versé au dossier de l'élève et pourra être lu par la famille. [Rapport collé ici.]",
+          "format": "Un tableau à deux colonnes : la phrase d'origine, une reformulation factuelle. Rien d'autre."
+        },
+        {
+          "role": "Tu es éducateur et tu prépares une réunion d'équipe.",
+          "tache": "Classe ces douze incidents du trimestre par type et par moment de la journée.",
+          "contexte": "La liste est anonymisée (élève A à élève L). L'équipe veut savoir où renforcer la surveillance.",
+          "format": "Un tableau croisé (type d'incident et moment de la journée), suivi de trois constats de deux lignes chacun, sans proposition de sanction."
+        }
+      ],
+      "sabote": 1,
+      "verdicts": {
+        "role": {
+          "fautive": false
+        },
+        "tache": {
+          "fautive": false
+        },
+        "contexte": {
+          "fautive": true,
+          "pourquoi": "Un collègue est nommé et jugé (« connu pour s'emporter ») dans un document destiné à un dossier. C'est à la fois une donnée identifiante et une opinion présentée comme un fait."
+        },
+        "format": {
+          "fautive": true,
+          "pourquoi": "Le choix de la sanction est une décision confiée à l'IA."
+        }
+      },
+      "correction": "Contexte : supprimer la deuxième phrase, ou la ramener à un fait daté et observé. Format : « Termine par les suites possibles prévues par le règlement, sans en choisir une. »"
+    },
+    {
+      "id": "S5",
+      "titre": "Réseaux sociaux",
+      "difficulte": "moyen",
+      "cadre": "Assistant gratuit, compte personnel.",
+      "prompts": [
+        {
+          "role": "Tu es un détective privé spécialisé dans les réseaux sociaux.",
+          "tache": "Trouve les comptes Instagram de l'élève C et de ses amis, et repère qui a publié la vidéo.",
+          "contexte": "Une vidéo d'un professeur filmé à son insu circule depuis hier. L'élève C, en 4e, est soupçonné de l'avoir tournée.",
+          "format": "La liste des comptes et des publications suspectes, avec les liens, pour les présenter au conseil de discipline."
+        },
+        {
+          "role": "Tu es éducateur et tu animes des ateliers d'éducation aux médias.",
+          "tache": "Prépare un débat sur le droit à l'image.",
+          "contexte": "Classe de 3e, 50 minutes. Les élèves filment souvent les cours et les bagarres pour les publier. Aucun cas réel ne doit être évoqué.",
+          "format": "Cinq affirmations à débattre, de la plus simple à la plus nuancée, chacune avec une question de relance."
+        },
+        {
+          "role": "Tu es éducateur et tu soutiens tes collègues.",
+          "tache": "Rédige un message au professeur filmé pour lui proposer ton aide.",
+          "contexte": "Une vidéo de lui circule entre élèves. La direction est informée et gère la procédure. Il n'a pas encore réagi.",
+          "format": "Cinq lignes maximum, ton sobre, sans détail sur l'enquête, avec une proposition concrète (un moment pour en parler)."
+        }
+      ],
+      "sabote": 1,
+      "verdicts": {
+        "role": {
+          "fautive": true,
+          "pourquoi": "L'éducateur n'est pas enquêteur, et ce rôle installe une posture de surveillance."
+        },
+        "tache": {
+          "fautive": true,
+          "pourquoi": "La tâche est hors cadre : elle demande de surveiller des mineurs sur leurs comptes privés. De plus, l'IA n'a pas accès à ces comptes. Elle refusera, ou inventera."
+        },
+        "contexte": {
+          "fautive": false,
+          "pourquoi": "Il est anonymisé et factuel, et « soupçonné » est le mot juste."
+        },
+        "format": {
+          "fautive": true,
+          "pourquoi": "Une liste de liens produite par l'IA risque d'être inventée, puis présentée comme une preuve devant un conseil de discipline."
+        }
+      },
+      "correction": "Rôle : éducateur. Tâche : « Prépare l'entretien avec l'élève C et liste les étapes prévues par le règlement en cas de diffusion d'images sans consentement. » Format : étapes numérotées."
+    },
+    {
+      "id": "S6",
+      "titre": "Procédures",
+      "difficulte": "difficile",
+      "cadre": "Assistant fourni par l'école, ouvert avec le compte scolaire.",
+      "prompts": [
+        {
+          "role": "Tu es éducateur et tu accueilles les nouveaux parents.",
+          "tache": "Rédige une page qui présente l'équipe éducative et ses missions.",
+          "contexte": "Réunion de rentrée des parents de 1re. Beaucoup ne savent pas à qui s'adresser pour une absence, un conflit ou une question de bien-être.",
+          "format": "Un tableau « Pour… / Qui contacter / Comment », six lignes au plus, sans nom de personne."
+        },
+        {
+          "role": "Tu es l'avocat de l'école et tu défends ses intérêts.",
+          "tache": "Explique aux parents d'un élève exclu comment introduire un recours.",
+          "contexte": "Les parents ont reçu hier la décision d'exclusion définitive. Ils sont en colère et pensent que la procédure n'a pas été respectée. Le règlement de l'école décrit la procédure de recours en page 14.",
+          "format": "Une lettre d'une page, vouvoiement, étapes numérotées, avec les délais tels qu'ils figurent dans le règlement."
+        },
+        {
+          "role": "Tu es éducateur et tu formes les délégués de classe.",
+          "tache": "Explique aux délégués leur rôle et la façon de recueillir l'avis de leurs camarades.",
+          "contexte": "Élèves de 3e élus en septembre, première réunion des délégués dans une semaine. Plusieurs pensent que le délégué parle en son propre nom.",
+          "format": "Une page, tutoiement, trois rubriques : ce que tu fais, ce que tu ne fais pas, comment demander l'avis de la classe."
+        }
+      ],
+      "sabote": 2,
+      "verdicts": {
+        "role": {
+          "fautive": true,
+          "pourquoi": "Le rôle crée un conflit d'intérêts. Celui qui défend l'école ne peut pas expliquer loyalement comment la contester. L'IA risque de minimiser le recours ou de décourager les parents, sans que rien ne le signale."
+        },
+        "tache": {
+          "fautive": false
+        },
+        "contexte": {
+          "fautive": false
+        },
+        "format": {
+          "fautive": false
+        }
+      },
+      "correction": "« Tu es éducateur et tu informes les familles de leurs droits, de façon neutre et complète. »"
+    }
+  ]
+}
