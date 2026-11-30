@@ -1,0 +1,54 @@
+:root {
+  /* Palette de la charte */
+  --retro-teal: #127676;
+  --retro-orange: #E4632E;
+  --retro-jaune: #E3A535;
+  --retro-ink: #0D1617;
+  --retro-paper: #F2EFE6;
+  --retro-teal-sombre: #0B4E4E;
+  --retro-danger-text: #B8431A;
+
+  /* États */
+  --retro-state-success: var(--retro-teal);
+  --retro-state-error: var(--retro-orange);
+  --retro-state-warning: var(--retro-jaune);
+  --retro-state-disabled: rgba(13, 22, 23, 0.4);
+
+  /* Espacements */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  /* Échelle typographique */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 3rem;
+
+  /* Rayons */
+  --radius-sm: 8px;
+  --radius-pill: 50px;
+  --r-carte: 24px 8px 24px 8px;
+  --r-carte-sm: 12px 4px 12px 4px;
+  --r-btn: 14px 5px 14px 5px;
+
+  /* Polices */
+  --police-titre: 'Anton', 'Oswald', Impact, sans-serif;
+  --police-texte: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Briques de prompt : couleur et texte lisible dessus */
+  --brique-role: var(--retro-teal);
+  --brique-role-texte: var(--retro-paper);
+  --brique-tache: var(--retro-orange);
+  --brique-tache-texte: var(--retro-ink);
+  --brique-contexte: var(--retro-jaune);
+  --brique-contexte-texte: var(--retro-ink);
+  --brique-format: var(--retro-ink);
+  --brique-format-texte: var(--retro-paper);
+}
+

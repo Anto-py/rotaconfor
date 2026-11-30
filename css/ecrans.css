@@ -1,0 +1,276 @@
+/* ========== ÉCRAN DU SABOTEUR ========== */
+.ecran-saboteur {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+}
+
+.ecran-saboteur .consigne {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--retro-ink);
+  max-width: 65ch;
+}
+
+.prompt-saboteur {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.prompt-saboteur > .retro-choix {
+  width: 100%;
+  margin-top: var(--space-sm);
+}
+
+.correction {
+  border: 3px solid var(--retro-jaune);
+  background: var(--retro-paper);
+  border-radius: var(--r-carte-sm);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+}
+.correction h2 {
+  font-size: var(--text-lg);
+  color: var(--retro-ink);
+}
+
+.ecran-saboteur p.rappel-choix {
+  font-size: var(--text-sm);
+  color: var(--retro-teal-sombre);
+  font-style: italic;
+}
+
+/* Sous 375 px : rien ne déborde horizontalement */
+@media (max-width: 374px) {
+  .ecran-saboteur {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .ecran-saboteur .consigne {
+    font-size: var(--text-md);
+  }
+  .brique {
+    padding: var(--space-sm);
+  }
+  .brique__texte {
+    font-size: var(--text-sm);
+  }
+  .retro-jeton {
+    font-size: var(--text-xs);
+    padding: 6px 12px;
+  }
+  .pastille {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Pastille de brique hors d'une .brique (tableau de verdicts) */
+.brique__pastille--role     { background: var(--brique-role);     color: var(--brique-role-texte); }
+.brique__pastille--tache    { background: var(--brique-tache);    color: var(--brique-tache-texte); }
+.brique__pastille--contexte { background: var(--brique-contexte); color: var(--brique-contexte-texte); }
+.brique__pastille--format   { background: var(--brique-format);   color: var(--brique-format-texte); }
+.table-verdicts .brique__pastille { display: inline-grid; place-items: center; vertical-align: middle; }
+
+/* ========== CHAÎNON MANQUANT ========== */
+/* ========== ÉCRAN DU CHAÎNON MANQUANT ========== */
+.ecran-chainon {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+}
+
+.ecran-chainon .consigne {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--retro-ink);
+  max-width: 65ch;
+}
+
+/* ========== PROMPT COMPLET REPLIABLE ========== */
+.prompt-complet {
+  border: 2px solid var(--retro-ink);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-md);
+}
+.prompt-complet > summary {
+  font-family: var(--police-titre);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: var(--text-lg);
+  color: var(--retro-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-sm) 0;
+  list-style: none;
+}
+.prompt-complet > summary::-webkit-details-marker { display: none; }
+.prompt-complet > summary::before {
+  content: "▸ ";
+  display: inline-block;
+  margin-right: var(--space-xs);
+  transition: transform .15s ease;
+}
+.prompt-complet[open] > summary::before { transform: rotate(90deg); }
+.prompt-complet > summary:focus-visible {
+  outline: 3px solid var(--retro-ink);
+  outline-offset: 2px;
+}
+.prompt-complet__briques {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  padding-bottom: var(--space-md);
+}
+
+/* ========== RAPPEL ========== */
+.ecran-chainon p.rappel {
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--retro-ink);
+}
+
+/* ========== RÉPONSE D'IA ========== */
+.reponse-ia {
+  background: var(--retro-paper);
+  border: 2px solid var(--retro-ink);
+  border-radius: var(--r-carte-sm);
+  padding: var(--space-md);
+  font-family: var(--police-texte);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--retro-ink);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+/* ========== CHOIX DE BRIQUES ========== */
+.choix-briques {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+}
+@media (min-width: 600px) {
+  .choix-briques { grid-template-columns: repeat(4, 1fr); }
+}
+.choix-brique {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  border-left-width: 8px;
+  padding: var(--space-md) var(--space-sm);
+  text-transform: none;
+}
+.choix-brique--role      { border-left-color: var(--brique-role); }
+.choix-brique--tache     { border-left-color: var(--brique-tache); }
+.choix-brique--contexte  { border-left-color: var(--brique-contexte); }
+.choix-brique--format    { border-left-color: var(--brique-format); }
+
+.choix-brique--role      .brique__pastille { background: var(--brique-role);     color: var(--brique-role-texte); }
+.choix-brique--tache     .brique__pastille { background: var(--brique-tache);    color: var(--brique-tache-texte); }
+.choix-brique--contexte  .brique__pastille { background: var(--brique-contexte); color: var(--brique-contexte-texte); }
+.choix-brique--format    .brique__pastille { background: var(--brique-format);   color: var(--brique-format-texte); }
+
+.choix-brique .brique__nom {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+/* Sélection : aria-pressed=true passe en ink (composants.css) ; garde la pastille lisible */
+.choix-brique[aria-pressed="true"] .brique__nom { color: var(--retro-paper); }
+
+/* ========== CHOIX D'EXTRAITS ========== */
+.choix-extraits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.choix-extrait {
+  width: 100%;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: var(--police-texte);
+  font-weight: 400;
+  padding: var(--space-md);
+  line-height: 1.5;
+}
+.choix-extrait__texte {
+  quotes: "« " " »";
+  font-style: italic;
+  font-family: var(--police-texte);
+  text-transform: none;
+  letter-spacing: normal;
+}
+/* Sélection : le préfixe ✓ du composant s'applique toujours mais reste lisible sur ink */
+.choix-extrait[aria-pressed="true"] .choix-extrait__texte { color: var(--retro-paper); }
+
+/* ========== SURLIGNAGE ========== */
+mark.surlignage {
+  background: var(--retro-jaune);
+  color: var(--retro-ink);
+  padding: 0 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ========== SOLUTION ========== */
+.solution {
+  border: 3px solid var(--retro-jaune);
+  background: var(--retro-paper);
+  border-radius: var(--r-carte-sm);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+}
+.solution h2 {
+  font-size: var(--text-lg);
+  color: var(--retro-ink);
+}
+
+/* ========== RAPPEL DU CHOIX ========== */
+.ecran-chainon p.rappel-choix {
+  font-size: var(--text-sm);
+  color: var(--retro-teal-sombre);
+  font-style: italic;
+}
+
+/* Sous 375 px : pas de débordement horizontal */
+@media (max-width: 374px) {
+  .ecran-chainon {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .ecran-chainon .consigne {
+    font-size: var(--text-md);
+  }
+  .brique {
+    padding: var(--space-sm);
+  }
+  .brique__texte {
+    font-size: var(--text-sm);
+  }
+  .retro-jeton {
+    font-size: var(--text-xs);
+    padding: 6px 12px;
+  }
+  .pastille {
+    width: 32px;
+    height: 32px;
+  }
+  .reponse-ia {
+    padding: var(--space-sm);
+  }
+  .choix-extrait {
+    padding: var(--space-sm);
+  }
+}

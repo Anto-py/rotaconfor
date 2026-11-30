@@ -1,0 +1,87 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, p, ol, ul {
+  margin: 0;
+}
+
+/* L'attribut hidden doit gagner sur tout display posé par un composant (.retro-btn, .panneau…) */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: var(--retro-paper);
+  color: var(--retro-ink);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+}
+h1 { font-size: clamp(1.75rem, 5vw, var(--text-3xl)); }
+h2 { font-size: clamp(1.25rem, 3.5vw, var(--text-2xl)); }
+h3 { font-size: var(--text-lg); }
+
+a {
+  color: var(--retro-teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--retro-orange); }
+
+:focus-visible {
+  outline: 3px solid var(--retro-ink);
+  outline-offset: 3px;
+}
+
+/* Bandeau d'en-tête */
+.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: var(--retro-ink);
+  color: var(--retro-paper);
+  padding: var(--space-md);
+  border-bottom: 3px solid var(--retro-teal);
+}
+.entete__titre {
+  font-family: var(--police-titre);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--text-xl);
+  color: var(--retro-paper);
+  text-decoration: none;
+}
+.entete__titre:hover { color: var(--retro-jaune); }
+.entete :focus-visible {
+  outline: 3px solid var(--retro-jaune);
+  outline-offset: 3px;
+}
+
+main#ecran {
+  display: block;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
