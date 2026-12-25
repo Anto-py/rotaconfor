@@ -750,6 +750,4 @@ body:has(#bouton-memo:not([hidden])) .retro-footer { padding-bottom: calc(4rem +
   color: var(--retro-danger-text);
   font-weight: 700;
 }
-.verdict--juste::before { content: "✓ "; }
-.verdict--faux::before  { content: "✗ "; }
 
